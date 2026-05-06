@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>RSTT Web</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/static/styles.css">
+  </head>
+  <body>
+    <main class="page-shell">
+      <section class="hero">
+        <div>
+          <p class="eyebrow">Realtime Speech To Text</p>
+          <h1>RSTT Web</h1>
+          <p class="hero-copy">
+            直接開始收音轉字。model path、model name 同 transcription setup 已收起，web 版會使用內建 default。
+          </p>
+        </div>
+        <div class="status-card">
+          <div id="statusDot" class="status-dot" data-state="idle"></div>
+          <div>
+            <strong id="statusText">Idle</strong>
+            <p id="statusHint">Loading settings.</p>
+          </div>
+          <span id="networkBadge" class="badge">idle</span>
+        </div>
+      </section>
+
+      <section class="grid">
+        <div class="panel">
+          <div class="section-title">
+            <div>
+              <p class="eyebrow">Simple Mode</p>
+              <h2>Basic Controls</h2>
+            </div>
+            <button id="saveSettingsBtn" type="button" class="ghost-btn">Save</button>
+          </div>
+
+          <div class="three-col">
+            <label>
+              Mode
+              <select id="modeInput">
+                <option value="auto">Auto</option>
+                <option value="manual">Manual</option>
+              </select>
+            </label>
+            <label>
+              History Limit
+              <input id="historyLimitInput" type="number" min="10" step="10">
+            </label>
+            <label class="toggle">
+              <input id="autoCopyInput" type="checkbox">
+              <span>Auto copy final text</span>
+            </label>
+          </div>
+
+          <div class="output-block">
+            <div class="section-title compact">
+              <h2>Default Setup</h2>
+              <span class="mini-label">built in</span>
+            </div>
+            <div id="defaultSummary" class="transcript"></div>
+          </div>
+        </div>
+
+        <div class="panel">
+          <div class="section-title">
+            <div>
+              <p class="eyebrow">Control</p>
+              <h2>Capture Console</h2>
+            </div>
+            <span id="modeBadge" class="badge">auto</span>
+          </div>
+
+          <div class="action-row">
+            <button id="startBtn" type="button" class="primary-btn">Start</button>
+            <button id="stopBtn" type="button" class="secondary-btn" disabled>Stop</button>
+            <button id="manualBtn" type="button" class="secondary-btn">Manual Rec</button>
+            <button id="muteBtn" type="button" class="ghost-btn">Mute Mic</button>
+          </div>
+
+          <div class="action-row secondary-actions">
+            <button id="copyBtn" type="button" class="ghost-btn">Copy Current</button>
+            <button id="copyAllBtn" type="button" class="ghost-btn">Copy All</button>
+            <button id="exportBtn" type="button" class="ghost-btn">Export Text</button>
+            <button id="clearBtn" type="button" class="ghost-btn">Clear History</button>
+          </div>
+
+          <div class="output-block">
+            <div class="section-title compact">
+              <h2>Latest Final</h2>
+              <span class="mini-label">final</span>
+            </div>
+            <textarea id="finalText" class="final-text" rows="6" placeholder="Final text will appear here"></textarea>
+          </div>
+
+          <div class="output-block">
+            <div class="section-title compact">
+              <h2>History</h2>
+              <span id="historyCount" class="mini-label">0 items</span>
+            </div>
+            <div id="historyList" class="history-list"></div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <script src="/static/app.js"></script>
+  </body>
+</html>

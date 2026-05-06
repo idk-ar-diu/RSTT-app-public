@@ -1,0 +1,19 @@
+# Core STT / transcription
+faster-whisper
+RealtimeSTT
+numpy
+sounddevice
+tqdm
+
+# GUI app
+PySide6
+pyautogui
+pyperclip
+
+# API server
+fastapi
+uvicorn
+python-multipart
+
+# Note:
+# - ffmpeg is required by API/app.py but must be installed separately.
